@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Nunito", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Reference board presentation backdrop & cozy warm cream app canvas */
+  --dooduo-stage: #f4eef8;
+  --dooduo-canvas: #fff9f2;
+  --dooduo-surface: #ffffff;
+  --dooduo-surface-muted: #f5eee6;
+  --dooduo-surface-cream: #fdf4e8;
+  --dooduo-ink: #2b2336;
+  --dooduo-ink-muted: #756b84;
+  --dooduo-border: #efe5dc;
+  --dooduo-card-shadow: 0 2px 12px rgba(43, 35, 54, 0.045);
+  --dooduo-frame-shadow: 0 18px 46px rgba(43, 35, 54, 0.085);
+
+  /* Reference soft pastel palette with WCAG AA foreground ink pairs */
+  --dooduo-blush-soft: #fce3ec;
+  --dooduo-blush-ink: #b02e54;
+  --dooduo-lavender-soft: #eae5fc;
+  --dooduo-lavender-ink: #513f96;
+  --dooduo-mint-soft: #dcf4e6;
+  --dooduo-mint-ink: #1d6b47;
+  --dooduo-peach-soft: #fef0c4;
+  --dooduo-peach-ink: #82530d;
+  --dooduo-sky-soft: #def0fc;
+  --dooduo-sky-ink: #225d8e;
+
+  /* Signature Berry Rose primary interactive accent (WCAG AA >= 4.5:1 with white text) */
+  --dooduo-accent: #cf3b64;
+  --dooduo-accent-hover: #b82f56;
+  --dooduo-accent-border: #f2b7c7;
+  --dooduo-accent-shadow: 0 6px 16px rgba(207, 59, 100, 0.24);
+}
+
+.dark {
+  /* Reference Board 3 dark theme (deep cozy plum-night surfaces) */
+  --dooduo-stage: #120f19;
+  --dooduo-canvas: #1b1724;
+  --dooduo-surface: #262132;
+  --dooduo-surface-muted: #322c42;
+  --dooduo-surface-cream: #2f273d;
+  --dooduo-ink: #f8f4fc;
+  --dooduo-ink-muted: #aba1bd;
+  --dooduo-border: rgba(248, 244, 252, 0.1);
+  --dooduo-card-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --dooduo-frame-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+
+  --dooduo-blush-soft: #432434;
+  --dooduo-blush-ink: #fbc3d5;
+  --dooduo-lavender-soft: #31294a;
+  --dooduo-lavender-ink: #dad1fa;
+  --dooduo-mint-soft: #1f3930;
+  --dooduo-mint-ink: #ade6ca;
+  --dooduo-peach-soft: #40331e;
+  --dooduo-peach-ink: #fce099;
+  --dooduo-sky-soft: #1f3447;
+  --dooduo-sky-ink: #b6def9;
+
+  --dooduo-accent: #d4446d;
+  --dooduo-accent-hover: #e2567e;
+  --dooduo-accent-border: rgba(242, 183, 199, 0.35);
+  --dooduo-accent-shadow: 0 6px 18px rgba(212, 68, 109, 0.3);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--dooduo-stage);
+    color: var(--dooduo-ink);
+    scroll-behavior: smooth;
+  }
+
+  .dark html,
+  html.dark {
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--dooduo-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Honor OS prefers-reduced-motion AND the in-app Reduced Motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes dooduoEnvelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dooduoCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dooduo-envelope-float {
+  animation: dooduoEnvelopeFloat 2.8s ease-in-out infinite;
+}
+
+.dooduo-card-reveal {
+  animation: dooduoCardReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dooduo-card {
+  background-color: var(--dooduo-surface);
+  border: 1px solid var(--dooduo-border);
+  box-shadow: var(--dooduo-card-shadow);
+}
+
+.dooduo-btn-primary {
+  background-color: var(--dooduo-accent);
+  color: #ffffff;
+  border-radius: 9999px;
+  box-shadow: var(--dooduo-accent-shadow);
+}
+
+.dooduo-btn-primary:hover:not(:disabled) {
+  background-color: var(--dooduo-accent-hover);
+}
+
+.dooduo-btn-outline {
+  background-color: var(--dooduo-surface);
+  border: 1.5px solid var(--dooduo-accent-border);
+  border-radius: 9999px;
+  color: var(--dooduo-accent);
+}
+
+.dooduo-btn-outline:hover:not(:disabled) {
+  background-color: var(--dooduo-blush-soft);
+}

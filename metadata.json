@@ -1,0 +1,6 @@
+{
+  "name": "Dooduo",
+  "description": "A little space for two — private two-person creative studio for doodles, shared memories, streaks, and native home-screen widgets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
